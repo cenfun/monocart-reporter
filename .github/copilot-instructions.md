@@ -5,7 +5,7 @@ These core rules are self-contained. They do not depend on loading linked files.
 
 ## Project and code
 
-- Monocart Reporter 2.x is a Playwright reporter. Inspect `package.json` for current exports, dependencies, and scripts. It has no declared Node engine; the Pages workflow uses Node.js 24. Coverage via monocart-coverage-reports 3.x needs Node.js >= 22.15.0; development tools may have additional engine requirements.
+- Monocart Reporter 2.x is a Playwright reporter. Inspect `package.json` for current exports, dependencies, and scripts. It has no declared Node engine; the Pages workflow uses Node.js 24. Coverage via monocart-coverage-reports 3.x needs Node.js >= 22.18.0; development tools may have additional engine requirements.
 - Use npm. The lockfile is currently ignored and untracked: use `npm install` if needed, or `npm ci` only with an existing compatible lockfile. Do not introduce a tracked lockfile, upgrade dependencies, or change runtimes without a task-related reason.
 - Most of `lib/`, including `lib/assets.js`, is handwritten CommonJS source. `lib/index.mjs` is the ESM wrapper; public declarations are in `lib/index.d.ts`.
 - Vue/ESM browser code lives in `src/app/` and `src/network/`. Shared utilities are in `src/shared/`; vendor entry is `src/vendor/index.js`. Build configuration is `vite.config.mjs`.

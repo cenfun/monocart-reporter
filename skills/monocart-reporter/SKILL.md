@@ -16,7 +16,7 @@ node -p "require.resolve('monocart-reporter/package.json')"
 node -p "require.resolve('monocart-reporter/skills/monocart-reporter/SKILL.md')"
 ```
 
-Read the installed manifest, README, `lib/index.d.ts`, and `lib/default/options.js` before using uncertain options. Both CommonJS and ESM APIs are available. Coverage uses MCR 3.x and requires **Node.js >=22.15.0**; TypeScript consumers of coverage declarations require **TypeScript >=5.3**. Ordinary reporting does not eagerly load MCR, but dependency engine checks may affect installation. Do not upgrade the runtime or dependencies without approval.
+Read the installed manifest, README, `lib/index.d.ts`, and `lib/default/options.js` before using uncertain options. Both CommonJS and ESM APIs are available. Coverage uses MCR 3.x and requires **Node.js >=22.18.0**; TypeScript consumers of coverage declarations require **TypeScript >=5.3**. Ordinary reporting does not eagerly load MCR, but dependency engine checks may affect installation. Do not upgrade the runtime or dependencies without approval.
 
 Resolve references relative to this skill, not cwd. Copy the **whole** directory, including `references/`, when installing it in an agent. npm installation does not automatically register a skill or modify agent settings. Repository development files are not required for using the installed package.
 

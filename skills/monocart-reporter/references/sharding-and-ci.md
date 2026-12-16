@@ -73,6 +73,6 @@ Aliases: `merge-reports` and `merge`. Config search order: `mr.config.js`, `.cjs
 
 ## Coverage and publishing
 
-Each coverage-producing shard must emit MCR `raw` reports; normal rendered coverage HTML is not merge input. Coverage merging requires Node.js >=22.15.0. Keep raw files referenced by JSON or use portable ZIPs.
+Each coverage-producing shard must emit MCR `raw` reports; normal rendered coverage HTML is not merge input. Coverage merging requires Node.js >=22.18.0. Keep raw files referenced by JSON or use portable ZIPs.
 
 Publish the complete merged directory, not HTML alone. Validate traces, screenshots, videos, custom artifacts, coverage links, and CORS from the hosted report. Review for secrets before uploading to a public site.

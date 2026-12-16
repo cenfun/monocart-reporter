@@ -7,7 +7,7 @@ This file is the tool-neutral source of repository guidance. Read it before chan
 
 Monocart Reporter 2.x is a Playwright test reporter with interactive HTML reports, attachments, coverage, shard merging, and cross-worker state.
 
-- Check `package.json` for current versions, exports, dependencies, and scripts. It does not declare a Node.js engine. The Pages workflow uses Node.js 24; coverage through monocart-coverage-reports 3.x requires Node.js >= 22.15.0. Development tools may have additional engine requirements. Do not assume this package has the same runtime contract as the standalone coverage package.
+- Check `package.json` for current versions, exports, dependencies, and scripts. It does not declare a Node.js engine. The Pages workflow uses Node.js 24; coverage through monocart-coverage-reports 3.x requires Node.js >= 22.18.0. Development tools may have additional engine requirements. Do not assume this package has the same runtime contract as the standalone coverage package.
 - Use npm. `package-lock.json` is currently ignored and not tracked; use `npm install` when installation is needed, or `npm ci` only with an existing compatible lockfile. Do not introduce a tracked lockfile, upgrade dependencies, or change runtimes without a task-related reason.
 - Runtime source: mostly **handwritten CommonJS JavaScript** in `lib/`, not build output. `lib/index.mjs` is the public ESM wrapper; `lib/index.d.ts` contains public declarations.
 - Browser source: Vue single-file components and ESM JavaScript in `src/app/` and `src/network/`. Shared utilities: `src/shared/`; bundled dependency entry point: `src/vendor/index.js`.

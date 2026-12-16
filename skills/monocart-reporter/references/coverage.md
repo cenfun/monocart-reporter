@@ -2,7 +2,7 @@
 
 ## Version and data contracts
 
-Coverage uses **monocart-coverage-reports 3.x**, requiring **Node.js >=22.15.0**. Inspect its installed manifest, types, defaults, and bundled skill for detailed filters, sourcemaps, reports, and thresholds. Do not use MCR 2.x recipes or `require('monocart-coverage-reports')` as though it were the old CJS API. Reporter helpers are available through both CJS and ESM.
+Coverage uses **monocart-coverage-reports 3.x**, requiring **Node.js >=22.18.0**. Inspect its installed manifest, types, defaults, and bundled skill for detailed filters, sourcemaps, reports, and thresholds. Do not use MCR 2.x recipes or `require('monocart-coverage-reports')` as though it were the old CJS API. Reporter helpers are available through both CJS and ESM.
 
 - `addCoverageReport(data, testInfo)`: contribute data to the global coverage report; configure global options in reporter `coverage`.
 - `attachCoverageReport(data, testInfo, options)`: generate and attach an independent per-test report.

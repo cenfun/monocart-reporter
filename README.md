@@ -757,9 +757,9 @@ module.exports = {
 
 ## Code Coverage Report
 
-> Coverage features, including merging raw coverage reports, require **Node.js >=22.15.0** because they use monocart-coverage-reports 3.x. Ordinary reports without coverage data do not load this dependency.
+> Coverage features, including merging raw coverage reports, require **Node.js >=22.18.0** because they use monocart-coverage-reports 3.x. Ordinary reports without coverage data do not load this dependency.
 >
-> MCR remains an installed dependency. With npm/pnpm's default engine settings, an incompatible dependency's `engines.node` declaration only produces a warning; it does not by itself block installation. Enabling strict engine checks can make installation fail. This does not guarantee runtime compatibility with older Node.js versions, and coverage features still require Node.js >=22.15.0.
+> MCR remains an installed dependency. With npm/pnpm's default engine settings, an incompatible dependency's `engines.node` declaration only produces a warning; it does not by itself block installation. Enabling strict engine checks can make installation fail. This does not guarantee runtime compatibility with older Node.js versions, and coverage features still require Node.js >=22.18.0.
 
 The reporter integrates [monocart-coverage-reports](https://github.com/cenfun/monocart-coverage-reports) for coverage reports, there are two APIs:
 - `addCoverageReport(data, testInfo)` Add coverage to global coverage report from a test. see [Global Coverage Report](#global-coverage-report)
@@ -1278,7 +1278,7 @@ See [playwright-reporter-integrations](https://github.com/cenfun/playwright-repo
 
 ## Contributing
 ```sh
-# Node.js 24.11.0+ recommended for development and building
+# Node.js 24.15.0+ recommended for development and building
 npm install
 
 npm run build
