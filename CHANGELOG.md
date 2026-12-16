@@ -1,5 +1,10 @@
 ## Changelog
 
+* 2.15.2
+  - fix seven security advisories in the CLI vendor bundle by upgrading to `glob` 15, which bundles patched `minimatch` and `brace-expansion` versions (#214)
+  - load `monocart-locator` 2.x on demand for source comment parsing, preserving both CommonJS and ESM reporter entry points
+  - update runtime and development dependencies; coverage reports now require Node.js >=22.18.0, while ordinary reports still do not load the coverage dependency
+
 * 2.15.1
   - fixed `attachCoverageReport` throwing when coverage data is empty; return `undefined` without adding an attachment and update the return type accordingly (#212)
 
