@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="48 6 160 160">
+    <title>Monocart</title>
+    <defs>
+        <linearGradient id="wheel-wood" x1="67%" y1="3%" x2="33%" y2="97%">
+            <stop stop-color="#d7a173"/>
+            <stop offset=".38" stop-color="#bd875e"/>
+            <stop offset=".66" stop-color="#9e6d4a"/>
+            <stop offset="1" stop-color="#805439"/>
+        </linearGradient>
+        <linearGradient id="wheel-bevel" href="#wheel-wood">
+            <stop stop-color="#ffdaaa" stop-opacity=".43"/>
+            <stop offset=".48" stop-color="#efbd89" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#492b20" stop-opacity=".43"/>
+        </linearGradient>
+        <linearGradient id="wheel-inset" href="#wheel-wood">
+            <stop stop-color="#423026"/>
+            <stop offset="1" stop-color="#2f211b"/>
+        </linearGradient>
+        <clipPath id="wheel-interior">
+            <circle cx="128" cy="86" r="65"/>
+        </clipPath>
+        <g id="wheel-details" fill="none">
+            <path d="M128 19v39m0 56v39M61 86h39m56 0h39M81 39l27 27m40 40 27 27m0-94-27 27m-40 40-27 27" stroke="#805437" stroke-width="7" clip-path="url(#wheel-interior)"/>
+            <circle cx="128" cy="86" r="72" stroke="#603d29" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="49 9 23 14"/>
+            <circle cx="128" cy="86" r="68.5" stroke="#603d29" stroke-opacity=".48" stroke-width="1" stroke-linecap="round" stroke-dasharray="36 13 54 7"/>
+            <path d="M75 33l7 7m92 92 7 7m0-106-7 7m-92 92-7 7" stroke="#603d29" stroke-width="2"/>
+        </g>
+    </defs>
+    <circle cx="128" cy="86" r="70" fill="url(#wheel-inset)" stroke="url(#wheel-wood)" stroke-width="10"/>
+    <circle cx="128" cy="86" r="74.5" fill="none" stroke="url(#wheel-bevel)"/>
+    <use href="#wheel-details"/>
+    <path transform="translate(78 36) scale(.0625)" fill="chocolate" fill-rule="evenodd" d="M300,0L257,302l192,98H600l50-49,150-50,150,50,50,49h149l195-98L1300,0l300,400L1300,601l201,99L1248,800l2,101-150,300,50,199-150,200H600L450,1400l51-199L350,901V800L101,700l200-99L0,400ZM500,550H600L800,650l200-100h100V850H1000V650L800,750,600,650V850H500V550Z"/>
+</svg>

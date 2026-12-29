@@ -1,5 +1,5 @@
 # Simple workflow for deploying static content to GitHub Pages
-name: Deploy Report to Pages
+name: Deploy Docs and Report to Pages
 
 on:
   # Runs on pushes targeting the default branch
@@ -44,7 +44,7 @@ jobs:
       - run: npm run test || exit 0
       - run: npm run docs
 
-      - run: cp ./.temp/monocart-zip/mr.zip ./.temp/monocart/mr.zip
+      - run: npm run docs:site
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -52,7 +52,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './.temp/monocart'
+          path: './.temp/site'
           
       - name: Deploy to GitHub Pages
         id: deployment

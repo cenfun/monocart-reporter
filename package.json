@@ -39,7 +39,12 @@
         "mock-serve": "node ./scripts/mock-serve.js",
         "docs-report-gif": "node ./scripts/generate-report-gif.js",
         "docs-og-image": "node ./scripts/og-image/make-og-image.js",
-        "docs": "node ./scripts/docs.js"
+        "docs:dev": "vitepress dev docs --open",
+        "docs:check": "node ./scripts/check-docs.mjs",
+        "docs:build": "vitepress build docs",
+        "docs:preview": "vitepress preview docs",
+        "docs:site": "node ./scripts/docs.js",
+        "docs": "npm run docs:check && npm run docs:build"
     },
     "files": [
         "lib",
@@ -99,6 +104,7 @@
         "vine-ui": "^4.2.1",
         "vite": "^8.4.4",
         "vite-plugin-css-injected-by-js": "^5.0.3",
+        "vitepress": "^1.6.4",
         "vue": "^3.5.47",
         "vue-router": "^5.7.1",
         "ws": "^8.23.2",

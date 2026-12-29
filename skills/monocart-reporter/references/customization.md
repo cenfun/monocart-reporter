@@ -26,7 +26,7 @@ test('checkout', async () => {
 });
 ```
 
-`setMetadata` also supports dynamically generated tests. Static source comments support custom fields when `customFieldsInComments` is enabled (default true); read the installed README syntax before editing comments.
+`setMetadata` also supports dynamically generated tests. Static source comments support custom fields when `customFieldsInComments` is enabled (default true); read the [comment syntax](https://cenfun.github.io/monocart-reporter/pages/custom-fields.html#fields-from-comments) before editing comments.
 
 ## Static fields, step metadata, and browser formatters
 
@@ -91,7 +91,7 @@ A visitor processes suite, case, and step rows. Playwright metadata differs by r
 
 ## Redaction
 
-Secrets can occur in titles, logs, errors, step `subtitle`, and nested step `params` (including object keys). Recursively redact string values and keys in a visitor; filter out empty secrets first. Also inspect global metadata, custom fields, attachments, HAR, traces, screenshots, ZIPs, and raw coverage. A row visitor alone does not sanitize binary or external artifacts. Read the README's “Remove Secrets and Sensitive Data” recipe for a complete recursive text helper.
+Secrets can occur in titles, logs, errors, step `subtitle`, and nested step `params` (including object keys). Recursively redact string values and keys in a visitor; filter out empty secrets first. Also inspect global metadata, custom fields, attachments, HAR, traces, screenshots, ZIPs, and raw coverage. A row visitor alone does not sanitize binary or external artifacts. Read the [sensitive data recipe](https://cenfun.github.io/monocart-reporter/pages/hooks.html#redaction) for a complete recursive text helper.
 
 ## Tags and trends
 

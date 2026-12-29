@@ -1,7 +1,6 @@
 # Guidance for AI coding agents
 
 This file is the tool-neutral source of repository guidance. Read it before changing this checkout.
-`.github/copilot-instructions.md` contains a self-contained summary for Copilot environments that may not load this file. Keep shared rules aligned when either file changes.
 
 ## Project and scope
 
@@ -25,12 +24,12 @@ Do not run repository development commands inside an installed dependency.
 | Report data, visitors, columns, metadata | `lib/generate-data.js`, `lib/visitor.js`, `lib/default/`, `lib/common.js` | `tests/data/`, `tests/example/` |
 | Step merging and timing | `lib/visitor.js` (`dedupeSteps`, `setStepDurationProgress`), `src/app/` | `tests/example/step.spec.js` |
 | HTML generation and attachments | `lib/generate-report.js`, `lib/assets.js`, `lib/default/template.html` | Build, relevant attachment specs, inspect fresh HTML |
-| CLI and shard merging | `lib/cli.js`, `lib/merge-data.js` | README Merge Shard Reports, focused API/CLI smoke checks |
+| CLI and shard merging | `lib/cli.js`, `lib/merge-data.js` | `docs/pages/merge.md`, focused API/CLI smoke checks |
 | Coverage integration | `lib/plugins/coverage/` | `tests/report-coverage/` |
 | Network report | `lib/plugins/network/network.js`, `src/network/`, `src/app/components/detail/attachments/network.vue` | `tests/report-network/`, especially `report-options.spec.js` |
 | Cross-worker state | `lib/plugins/state/` | `tests/state/` |
 | Report UI and routing | `src/app/`, `src/network/`, `src/shared/` | `tests/router-history/`, build and visual inspection |
-| Email and other integrations | `lib/plugins/email.js`, lifecycle hooks in `lib/index.js` and `lib/generate-report.js` | README Integration Examples, approved local mocks |
+| Email and other integrations | `lib/plugins/email.js`, lifecycle hooks in `lib/index.js` and `lib/generate-report.js` | `docs/pages/integrations.md`, approved local mocks |
 | Packaged AI skill | `skills/monocart-reporter/`, `package.json` | Relative links, export resolution, `npm pack --dry-run` |
 
 See [the detailed repository map](skills/monocart-reporter/references/repository-map.md) for more routes.
@@ -51,7 +50,7 @@ Run commands from the repository root. Start with the narrowest relevant check; 
 | `npm test` | Run local link setup and the full Playwright demonstration/integration suite; not a lightweight unit check |
 | `npm run dev` / `dev-app` | Start Vite and prepare `dist/report-data.js` from `.temp/monocart/index.json` |
 | `npm run dev-network` | Start network UI preview using generated network data under `.temp/monocart/` |
-| `npm run docs` | Copy the social preview image into an existing report directory, default `.temp/monocart/`; not a documentation build |
+| `npm run docs` | Check bilingual navigation and build VitePress into `.temp/site/`; `npm run docs:dev` for development. `npm run docs:site` adds the generated demo and download after building |
 | `npm run docs-og-image` / `docs-report-gif` | Generate visual assets; inspect scripts and browser requirements first |
 
 Important constraints:
@@ -89,7 +88,7 @@ Important constraints:
 Do not hand-edit `lib/packages/`, `dist/`, or generated reports/visual assets. Edit their source and run the appropriate build/generation workflow.
 
 - `lib/assets.js` and most other `lib/` files are handwritten runtime source and may be edited.
-- `docs/` contains tracked images and design assets, not just disposable generated output. Do not delete or regenerate it wholesale.
+- `docs/` contains the VitePress site, tracked images and design assets. Keep `pages/` and `zh/pages/` aligned with `.vitepress/pages.mjs`. Do not delete or regenerate it wholesale.
 - `tests/home-page/home-page.spec.js-snapshots/` contains tracked baselines and sample attachments; change them only for an intentional, reviewed behavior change.
 - `scripts/mock/` contains source fixtures. Only `scripts/mock/demo/dist/` is explicitly ignored build output; do not treat the entire mock tree as disposable.
 - `.temp/` holds local reports, previews, and test artifacts. Inspect before cleanup; it may contain inputs needed by another task.

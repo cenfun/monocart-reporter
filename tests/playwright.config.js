@@ -143,7 +143,7 @@ module.exports = {
 
             attachmentPath: (currentPath, extras) => {
                 // console.log(currentPath, extras);
-                // return `https://cenfun.github.io/monocart-reporter/${relativePath}`;
+                // return `https://cenfun.github.io/monocart-reporter/report/${relativePath}`;
             },
 
             // logging: 'debug',

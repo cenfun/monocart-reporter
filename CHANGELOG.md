@@ -1,5 +1,8 @@
 ## Changelog
 
+* Unreleased
+  - migrate the README documentation to a searchable [VitePress site](https://cenfun.github.io/monocart-reporter/) in English and Simplified Chinese, and move the [live report demo](https://cenfun.github.io/monocart-reporter/report/) to `/report/`
+
 * 2.15.2
   - fix seven security advisories in the CLI vendor bundle by upgrading to `glob` 15, which bundles patched `minimatch` and `brace-expansion` versions (#214)
   - load `monocart-locator` 2.x on demand for source comment parsing, preserving both CommonJS and ESM reporter entry points

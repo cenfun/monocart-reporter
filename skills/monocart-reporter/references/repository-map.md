@@ -8,23 +8,23 @@ The npm package ships `lib/` and the entire skill directory, plus normal package
 
 ## Checkout map
 
-When maintaining a source checkout, read the root `AGENTS.md` first; `.github/copilot-instructions.md` carries a self-contained summary for Copilot. These checkout-only guides cover command side effects, focused validation, generated output boundaries, and safety. They are not shipped in npm and are not prerequisites for host integration. Keep their shared rules aligned when updating them.
+When maintaining a source checkout, read the root `AGENTS.md` first. This checkout-only guide covers command side effects, focused validation, generated output boundaries, and safety. It is not shipped in npm or required for host integration.
 
 | Task | Source | Validation/examples |
 | --- | --- | --- |
 | Reporter lifecycle and exports | `lib/index.js`, `lib/index.mjs`, `lib/index.d.ts` | `tests/playwright.config.js` |
-| Defaults, columns, report template | `lib/default/` | README Reporter Options and customization sections |
+| Defaults, columns, report template | `lib/default/` | `docs/pages/options.md` and `docs/pages/custom-fields.md` |
 | Report data, visitors, generation | `lib/generate-data.js`, `lib/visitor.js`, `lib/generate-report.js`, `lib/common.js` | `tests/data/`, `tests/example/` |
-| Merge/CLI | `lib/merge-data.js`, `lib/cli.js` | README Merge Shard Reports |
+| Merge/CLI | `lib/merge-data.js`, `lib/cli.js` | `docs/pages/merge.md` |
 | Coverage integration | `lib/plugins/coverage/` | `tests/report-coverage/` |
 | Network title/data/attachment display | `lib/plugins/network/network.js`, `lib/assets.js`, `lib/visitor.js`, `src/network/app.vue`, `src/app/components/detail/attachments/network.vue` | `tests/report-network/report-options.spec.js`, `tests/report-network/report-network.spec.js` |
 | Shared state | `lib/plugins/state/`, `lib/index.js` | `tests/state/` |
-| External integrations and hook lifecycle | `lib/generate-report.js`, `lib/index.js`, `lib/plugins/email.js` | [Integration recipes](integrations.md), README Integration Examples |
+| External integrations and hook lifecycle | `lib/generate-report.js`, `lib/index.js`, `lib/plugins/email.js` | [Integration recipes](integrations.md), `docs/pages/integrations.md` |
 | Browser report UI | `src/app/`, `src/shared/`, `vite.config.mjs` | `npm run dev`, `npm run build` |
-| Social preview | `scripts/og-image/`, `lib/default/template.html`, `scripts/docs.js` | `npm run docs-og-image`, `npm run docs` |
+| Social preview | `scripts/og-image/`, `lib/default/template.html`, `docs/.vitepress/config.mjs` | `npm run docs-og-image`, `npm run docs` |
 | Published skill | `skills/monocart-reporter/`, `package.json` | `npm pack --dry-run`; verify skill resolution and relative links |
 
-Read scripts before running them. `npm test` runs Playwright integration/report generation, including deliberately failing/flaky examples and local web servers; it is not a lightweight unit suite. Use focused existing test targets when appropriate. `npm run link` prepares local package resolution. Browser runs require installed browsers; coverage needs the supported Node runtime. For preview generation, confirm permission before installing Chromium if needed (`npx playwright install chromium`), then run `npm run docs-og-image`. After report generation, `npm run docs` copies the image into `.temp/monocart/` (or pass another directory). It is not a posttest hook: local callers run it explicitly. The Pages workflow runs it once after tests, even if the demonstration tests fail. The shared template gives test and network reports their own titles with the same project description and hosted image.
+Read scripts before running them. `npm test` runs Playwright integration/report generation, including deliberately failing/flaky examples and local web servers; it is not a lightweight unit suite. Use focused existing test targets when appropriate. `npm run link` prepares local package resolution. Browser runs require installed browsers; coverage needs the supported Node runtime. For preview generation, confirm permission before installing Chromium if needed (`npx playwright install chromium`), then run `npm run docs-og-image`. `npm run docs` checks and builds the bilingual VitePress site, including the social image, into `.temp/site/`. After generating demo reports and building docs, `npm run docs:site` assembles the Pages artifact. The shared template gives test and network reports their own titles with the same project description and hosted image.
 
 `npm run lint` includes --fix; avoid unrelated changes. Do not hand-edit generated `dist/` or `lib/packages/`. `lib/assets.js` is maintained source code for HTML generation. Build after changing `lib/default/template.html` or browser bundle inputs; the runtime reads the template bundled in `lib/packages/`, not the source HTML directly.
 

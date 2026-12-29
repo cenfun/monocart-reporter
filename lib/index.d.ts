@@ -82,12 +82,12 @@ export type MonocartReporterOptions = {
 
     /** attachment path handler, for example:  
      * ```js
-     * attachmentPath: (currentPath, extras) => `https://cenfun.github.io/monocart-reporter/${currentPath}` 
+     * attachmentPath: (currentPath, extras) => `https://cenfun.github.io/monocart-reporter/report/${currentPath}`
      * ```
      */
     attachmentPath?: (currentPath: string, extras: any) => string;
 
-    /** custom trace viewer url: https://github.com/cenfun/monocart-reporter?#view-trace-online */
+    /** custom trace viewer url: https://cenfun.github.io/monocart-reporter/pages/trace.html */
     traceViewerUrl?: string;
 
     /** timezone offset in minutes, For example: GMT+0800 = -480 */
@@ -102,7 +102,7 @@ export type MonocartReporterOptions = {
     /** Indicates whether to clean previous files in output dir before generating report. Defaults to true. */
     clean?: boolean;
 
-    /** global coverage options: https://github.com/cenfun/monocart-reporter?#code-coverage-report 
+    /** global coverage options: https://cenfun.github.io/monocart-reporter/pages/coverage.html
      * ```js
      * coverage: {
      *   entryFilter: (entry) => true,
@@ -112,7 +112,7 @@ export type MonocartReporterOptions = {
     */
     coverage?: CoverageReportOptions;
 
-    /** Global State Management: https://github.com/cenfun/monocart-reporter?#global-state-management */
+    /** Global State Management: https://cenfun.github.io/monocart-reporter/pages/state.html */
     state?: {
         data?: any;
         server?: {
@@ -123,14 +123,14 @@ export type MonocartReporterOptions = {
         onClose?: (data: any, config: any) => void;
     },
 
-    /** trend data handler: https://github.com/cenfun/monocart-reporter?#trend-chart 
+    /** trend data handler: https://cenfun.github.io/monocart-reporter/pages/trend.html
      * ```js
      * trend: () => './monocart-report/index.json'
      * ```
     */
     trend?: string | (() => Promise<string | any>);
 
-    /** custom tags style: https://github.com/cenfun/monocart-reporter?#style-tags 
+    /** custom tags style: https://cenfun.github.io/monocart-reporter/pages/tags.html
      * ```js
      * tags: {
      *   smoke: {
@@ -149,10 +149,10 @@ export type MonocartReporterOptions = {
         [key: string]: any;
     };
 
-    /** columns data handler: https://github.com/cenfun/monocart-reporter?#style-tags */
+    /** columns data handler: https://cenfun.github.io/monocart-reporter/pages/custom-fields.html#custom-columns */
     columns?: (defaultColumns: any[]) => void;
 
-    /** rows data handler (suite, case and step) https://github.com/cenfun/monocart-reporter?#custom-data-visitor */
+    /** rows data handler (suite, case and step) https://cenfun.github.io/monocart-reporter/pages/hooks.html#visitor */
     visitor?: (data: any, metadata: any) => void;
 
     /** enable/disable custom fields in comments. Defaults to true. */
@@ -185,7 +185,7 @@ export type MonocartReporterOptions = {
     onData?: (reportData: any, rawData: any) => Promise<void>;
 
 
-    /** onEnd hook: https://github.com/cenfun/monocart-reporter?#onend-hook */
+    /** onEnd hook: https://cenfun.github.io/monocart-reporter/pages/hooks.html#onend */
     onEnd?: (reportData: any, helper: Helper) => Promise<void>;
 
     /**
