@@ -1,6 +1,6 @@
 export const groups = [
     ['Getting started', '入门', [
-        ['get-started', 'Quick start', '快速开始'],
+        ['get-started', 'Get started', '快速开始'],
         ['overview', 'Report overview', '报告概览'],
         ['examples', 'Examples', '示例'],
         ['ai-agent-skills', 'AI agent skills', 'AI 智能体技能']
@@ -27,6 +27,7 @@ export const groups = [
     ]],
     ['Support', '支持', [
         ['troubleshooting', 'Troubleshooting', '常见问题'],
-        ['contributing', 'Contributing', '参与贡献']
+        ['contributing', 'Contributing', '参与贡献'],
+        ['thanks', 'Thanks', '致谢']
     ]]
 ];

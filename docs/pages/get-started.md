@@ -1,4 +1,4 @@
-# Quick start
+# Get started
 
 ## Install {#install}
 
